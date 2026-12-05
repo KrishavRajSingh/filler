@@ -1,5 +1,7 @@
 // Umami's script can't run in an extension page (MV3 blocks remote code), so
 // the popup and options page post events to Umami's collect endpoint directly.
+import { getAnonId } from "~lib/anon-id"
+
 const UMAMI_SEND_URL = "https://cloud.umami.is/api/send"
 const UMAMI_WEBSITE_ID =
   process.env.PLASMO_PUBLIC_UMAMI_WEBSITE_ID ??
@@ -11,6 +13,13 @@ export function trackExtensionEvent(
   name: ExtensionEvent,
   data?: Record<string, string | number>
 ): void {
+  // uid joins these events to the uninstall page; send without it if storage fails
+  getAnonId()
+    .catch(() => undefined)
+    .then((uid) => send(name, uid ? { ...data, uid } : data))
+}
+
+function send(name: ExtensionEvent, data?: Record<string, string | number>): void {
   const payload = {
     payload: {
       data,

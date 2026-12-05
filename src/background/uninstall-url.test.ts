@@ -21,6 +21,14 @@ describe("buildUninstallUrl", () => {
     })
   })
 
+  it("sends the install id when there is one", () => {
+    const url = new URL(
+      buildUninstallUrl({ fills: 1, uid: "abc-123", version: "0.0.12" })
+    )
+
+    expect(url.searchParams.get("uid")).toBe("abc-123")
+  })
+
   it("leaves days out when the install date is unknown", () => {
     const url = new URL(buildUninstallUrl({ fills: 0, version: "0.0.9" }))
 

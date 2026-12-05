@@ -30,7 +30,7 @@ export default function ByePage() {
   const [noteSent, setNoteSent] = useState(false)
 
   const ref: Record<string, string> = {}
-  for (const key of ["v", "fills", "days"]) {
+  for (const key of ["v", "fills", "days", "uid"]) {
     const value = router.query[key]
     if (typeof value === "string" && value) ref[key] = value
   }
