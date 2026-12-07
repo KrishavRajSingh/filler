@@ -33,7 +33,7 @@ Rules:
       maxRetries: 1
     },
     { model: "openrouter/google/gemini-3.1-flash-lite", maxRetries: 1 },
-    { model: "openrouter/openai/gpt-5-mini", maxRetries: 1 }
+    { model: "openrouter/openai/gpt-5.4-mini", maxRetries: 1 }
   ],
   name: "Fill Planner"
 })
