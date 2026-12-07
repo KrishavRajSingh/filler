@@ -25,6 +25,6 @@ Rules:
 - Questions about the applicant ("your location", "where are you based") come from the profile, never from the job posting's location.
 - Return structured data matching the requested schema.
 `,
-  model: process.env.FILLER_MODEL ?? "openrouter/google/gemini-2.5-flash",
+  model: process.env.FILLER_MODEL ?? "openrouter/google/gemini-3.5-flash-lite",
   name: "Fill Planner"
 })
