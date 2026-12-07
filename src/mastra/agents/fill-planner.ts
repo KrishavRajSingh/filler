@@ -25,6 +25,15 @@ Rules:
 - Questions about the applicant ("your location", "where are you based") come from the profile, never from the job posting's location.
 - Return structured data matching the requested schema.
 `,
-  model: process.env.FILLER_MODEL ?? "openrouter/google/gemini-3.5-flash-lite",
+  // Fallback list: if one model is retired or down, the next one answers.
+  // 12-01: gemini-2.5-flash was retired on OpenRouter and every fill failed for a week.
+  model: [
+    {
+      model: process.env.FILLER_MODEL ?? "openrouter/google/gemini-3.5-flash-lite",
+      maxRetries: 1
+    },
+    { model: "openrouter/google/gemini-3.1-flash-lite", maxRetries: 1 },
+    { model: "openrouter/openai/gpt-5-mini", maxRetries: 1 }
+  ],
   name: "Fill Planner"
 })
