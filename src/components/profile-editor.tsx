@@ -15,10 +15,10 @@ const shellStyle = {
 } satisfies React.CSSProperties
 
 const panelStyle = {
-  background: "#fffaf2",
-  border: "1px solid #eadfce",
+  background: "#f8fbf7",
+  border: "1px solid #a9d9bf",
   borderRadius: 18,
-  boxShadow: "0 18px 50px rgba(48, 36, 24, 0.08)"
+  boxShadow: "0 18px 50px rgba(0, 0, 0, 0.08)"
 } satisfies React.CSSProperties
 
 export function ProfileEditor({ profile, onChange }: ProfileEditorProps) {
@@ -152,10 +152,10 @@ export function ProfileEditor({ profile, onChange }: ProfileEditorProps) {
                 key={section.id}
                 onClick={() => setSelectedSectionId(section.id)}
                 style={{
-                  background: isSelected ? "#2c2118" : "#fff",
-                  border: "1px solid #eadfce",
+                  background: isSelected ? "#24262b" : "#fff",
+                  border: "1px solid #a9d9bf",
                   borderRadius: 12,
-                  color: isSelected ? "#fffaf2" : "#2c2118",
+                  color: isSelected ? "#f8fbf7" : "#24262b",
                   cursor: "pointer",
                   fontWeight: 700,
                   padding: "10px 12px",
@@ -199,7 +199,7 @@ export function ProfileEditor({ profile, onChange }: ProfileEditorProps) {
                   key={field.id}
                   style={{
                     background: "#fff",
-                    border: "1px solid #eadfce",
+                    border: "1px solid #a9d9bf",
                     borderRadius: 14,
                     display: "grid",
                     gap: 10,
@@ -266,7 +266,7 @@ export function ProfileEditor({ profile, onChange }: ProfileEditorProps) {
 }
 
 const labelStyle = {
-  color: "#5f5145",
+  color: "#4a4f57",
   display: "grid",
   fontSize: 12,
   fontWeight: 800,
@@ -277,19 +277,19 @@ const labelStyle = {
 
 const inputStyle = {
   background: "#fffdf9",
-  border: "1px solid #decfba",
+  border: "1px solid #a9d9bf",
   borderRadius: 12,
-  color: "#2c2118",
+  color: "#24262b",
   font: "inherit",
   fontSize: 14,
   padding: "11px 12px"
 } satisfies React.CSSProperties
 
 const primaryButtonStyle = {
-  background: "#2c2118",
-  border: "1px solid #2c2118",
+  background: "#24262b",
+  border: "1px solid #24262b",
   borderRadius: 999,
-  color: "#fffaf2",
+  color: "#f8fbf7",
   cursor: "pointer",
   fontWeight: 800,
   padding: "10px 14px"
@@ -305,15 +305,15 @@ const smallButtonStyle = {
 const secondaryButtonStyle = {
   ...primaryButtonStyle,
   background: "#fff",
-  border: "1px solid #decfba",
-  color: "#2c2118"
+  border: "1px solid #a9d9bf",
+  color: "#24262b"
 } satisfies React.CSSProperties
 
 const dangerButtonStyle = {
   background: "#fff",
   border: "1px solid #e0b4a9",
   borderRadius: 999,
-  color: "#8a2f1f",
+  color: "#a82a40",
   cursor: "pointer",
   fontWeight: 800,
   padding: "10px 14px"

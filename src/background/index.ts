@@ -3,7 +3,7 @@ import {
   type RunFillMessage,
   type RunFillResponse
 } from "~lib/extension-messages"
-import { runFillOnActiveTab } from "./fill-runner"
+import { runFillOnActiveTab, runFillOnTab } from "./fill-runner"
 import { countFill, INSTALLED_AT_KEY, updateUninstallUrl } from "./uninstall-url"
 
 chrome.runtime.onInstalled.addListener((details) => {
@@ -26,7 +26,10 @@ chrome.runtime.onMessage.addListener((message: RunFillMessage, _sender, sendResp
 
   void (async () => {
     try {
-      const response = await runFillOnActiveTab(message.profile)
+      const response =
+        typeof message.tabId === "number"
+          ? await runFillOnTab(message.profile, message.tabId)
+          : await runFillOnActiveTab(message.profile)
       if (response.ok) void countFill()
       sendResponse(response)
     } catch {

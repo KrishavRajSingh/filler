@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from "react"
 
 import { ProfileEditor } from "~components/profile-editor"
-import { QuickStart } from "~components/quick-start"
-import { trackExtensionEvent } from "~lib/extension-analytics"
+import { Onboarding } from "~components/onboarding"
+import "~components/sheet.css"
+import archivoUrl from "url:~assets/fonts/archivo-latin.woff2"
 import type { UserProfile } from "~lib/fill-schemas"
 import {
   createStarterProfile,
@@ -10,66 +11,14 @@ import {
   saveStoredProfile
 } from "~lib/profile-storage"
 
-const FOUND_VIA = [
-  ["youtube", "YouTube"],
-  ["instagram", "Instagram"],
-  ["google", "Google"],
-  ["reddit", "Reddit"],
-  ["store", "Chrome Web Store"],
-  ["ai", "ChatGPT or another AI"],
-  ["friend", "A friend"],
-  ["other", "Somewhere else"]
-] as const
-
-// Asked once after install: one tap, only the answer is sent.
-function FoundVia() {
-  const [answered, setAnswered] = useState<boolean | null>(null)
-
-  useEffect(() => {
-    chrome.storage.local
-      .get("foundVia")
-      .then(({ foundVia }) => setAnswered(!!foundVia))
-      .catch(() => setAnswered(true))
-  }, [])
-
-  if (answered !== false) return null
-
-  return (
-    <div style={{ margin: "8px 0 20px" }}>
-      <p style={{ color: "#6b5d50", fontWeight: 800, margin: "0 0 8px" }}>
-        Quick one: where did you find Filler?
-      </p>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-        {FOUND_VIA.map(([id, label]) => (
-          <button
-            key={id}
-            onClick={() => {
-              trackExtensionEvent("found_via", { source: id })
-              chrome.storage.local.set({ foundVia: id }).catch(() => undefined)
-              setAnswered(true)
-            }}
-            style={{
-              background: "#fffaf2",
-              border: "1px solid #d9c7b0",
-              borderRadius: 999,
-              color: "#2c2118",
-              cursor: "pointer",
-              fontSize: 13,
-              fontWeight: 700,
-              padding: "6px 12px"
-            }}
-            type="button">
-            {label}
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
+// Archivo is bundled: MV3 pages cannot load Google Fonts.
+const archivo = new FontFace("Archivo", `url(${archivoUrl})`, { weight: "100 900" })
+archivo.load().then((font) => document.fonts.add(font)).catch(() => undefined)
 
 export default function OptionsPage() {
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [status, setStatus] = useState("Loading profile...")
+  const [editorOpen, setEditorOpen] = useState(false)
   const saveQueueRef = useRef(Promise.resolve())
 
   useEffect(() => {
@@ -106,56 +55,31 @@ export default function OptionsPage() {
   }
 
   return (
-    <main
-      style={{
-        background:
-          "radial-gradient(circle at top left, #fff4d8 0, transparent 34%), #f6efe4",
-        color: "#2c2118",
-        fontFamily:
-          'Avenir Next, "Gill Sans", "Trebuchet MS", ui-sans-serif, sans-serif',
-        minHeight: "100vh",
-        padding: 32
-      }}>
-      <div style={{ margin: "0 auto", maxWidth: 1080 }}>
-        <p
-          style={{
-            color: "#8a6b4f",
-            fontSize: 12,
-            fontWeight: 900,
-            letterSpacing: "0.14em",
-            marginBottom: 8,
-            textTransform: "uppercase"
-          }}>
-          Local profile
+    <main className="sheet-page">
+      {editorOpen ? (
+        <div style={{ margin: "0 auto", maxWidth: 1080 }}>
+          <header className="sheet-top" style={{ maxWidth: 1080 }}>
+            <p className="sheet-logo">
+              filler<span>.</span>
+            </p>
+            <button className="link" onClick={() => setEditorOpen(false)} style={{ color: "#fff" }} type="button">
+              Back to your details
+            </button>
+          </header>
+          <ProfileEditor onChange={handleChange} profile={profile} />
+        </div>
+      ) : (
+        <Onboarding
+          onChange={(p) => void handleChange(p)}
+          onOpenEditor={() => setEditorOpen(true)}
+          profile={profile}
+        />
+      )}
+      {status && status !== "Saved locally" && status !== "Saving..." ? (
+        <p className="status" data-kind="error" role="status" style={{ color: "#fff", margin: "16px auto", maxWidth: 720 }}>
+          {status}
         </p>
-        <h1 style={{ fontSize: 42, letterSpacing: "-0.04em", margin: 0 }}>
-          Filler Profile
-        </h1>
-        <p style={{ color: "#6b5d50", lineHeight: 1.6, maxWidth: 720 }}>
-          Your profile is stored locally on this browser. When you fill a form,
-          your profile and visible form fields are sent to the AI API to generate
-          answers.
-        </p>
-        <FoundVia />
-        {status ? (
-          <p
-            role="status"
-            style={{
-              background: "#eaf7dc",
-              border: "1px solid #cce5b5",
-              borderRadius: 999,
-              display: "inline-block",
-              fontSize: 13,
-              fontWeight: 800,
-              marginBottom: 16,
-              padding: "7px 12px"
-            }}>
-            {status}
-          </p>
-        ) : null}
-        <QuickStart onImported={(p) => void handleChange(p)} profile={profile} />
-        <ProfileEditor onChange={handleChange} profile={profile} />
-      </div>
+      ) : null}
     </main>
   )
 }

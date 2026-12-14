@@ -5,6 +5,8 @@ export const MESSAGE_RUN_FILL = "filler:run-fill"
 export type RunFillMessage = {
   type: typeof MESSAGE_RUN_FILL
   profile: UserProfile
+  // Set by the options page's practice fill; the popup fills the active tab.
+  tabId?: number
 }
 
 export type RunFillResponse =
