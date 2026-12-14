@@ -196,6 +196,15 @@ export default function IndexPage() {
                   width="240"
                 />
               </a>
+              <a href="https://saasrow.pwa.pit.world/for?site=filler.live" target="_blank">
+                <img
+                  alt="Filler on SaaSRow"
+                  height="44"
+                  loading="lazy"
+                  src="https://saasrow.pwa.pit.world/for.svg?site=filler.live"
+                  width="200"
+                />
+              </a>
               <a href="https://wired.business" target="_blank">
                 <img
                   alt="Featured on Wired Business"
