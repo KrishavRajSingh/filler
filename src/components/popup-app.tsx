@@ -106,7 +106,7 @@ export function PopupApp() {
       <p style={{ color: "#6b5d50", lineHeight: 1.5, margin: "0 0 16px" }}>
         {hasProfile
           ? "Ready to fill the visible form using your local profile."
-          : "Create your local profile before filling forms."}
+          : "Add your resume or LinkedIn once, then fill any form."}
       </p>
 
       <div style={{ display: "grid", gap: 8 }}>
@@ -114,7 +114,7 @@ export function PopupApp() {
           disabled={status === "filling" || status === "loading-profile"}
           onClick={fillCurrentForm}
           style={primaryButtonStyle}>
-          {hasProfile ? "Fill this form" : "Create profile"}
+          {hasProfile ? "Fill this form" : "Add resume or LinkedIn"}
         </button>
         <button onClick={openProfileEditor} style={secondaryButtonStyle}>
           Edit profile

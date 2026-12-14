@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 
 import { ProfileEditor } from "~components/profile-editor"
+import { QuickStart } from "~components/quick-start"
 import { trackExtensionEvent } from "~lib/extension-analytics"
 import type { UserProfile } from "~lib/fill-schemas"
 import {
@@ -152,6 +153,7 @@ export default function OptionsPage() {
             {status}
           </p>
         ) : null}
+        <QuickStart onImported={(p) => void handleChange(p)} profile={profile} />
         <ProfileEditor onChange={handleChange} profile={profile} />
       </div>
     </main>

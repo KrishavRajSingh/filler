@@ -1,7 +1,7 @@
 {
   "name": "filler",
   "displayName": "Filler – fill forms from your profile",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "Fill web forms from a profile you save once. Reads the question, not just the field name.",
   "author": "Krishav",
   "scripts": {
@@ -22,6 +22,7 @@
     "plasmo": "0.90.5",
     "react": "18.2.0",
     "react-dom": "18.2.0",
+    "unpdf": "^3.1.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
