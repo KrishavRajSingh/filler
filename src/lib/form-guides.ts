@@ -954,6 +954,157 @@ const CAQH_PROVIEW: FormGuide = {
   ]
 }
 
+const CAQH_REATTESTATION: FormGuide = {
+  slug: "caqh-reattestation",
+  name: "CAQH re-attestation",
+  title: "CAQH re-attestation: how to re-attest every 120 days, and fix an expired profile",
+  description:
+    "How to re-attest your CAQH ProView profile (now DataSpring): when it's due, the Review & Attest steps, which documents block it, what Expired Attestation means and how to fix a plan that can't see your profile.",
+  datePublished: "2026-12-20",
+  dateModified: "2026-12-20",
+  intro: [
+    "Once your CAQH ProView profile is complete, you have to confirm it's still correct about every 120 days (every 180 days in Illinois). That confirmation is the re-attestation. CAQH emails you before it's due, and if you miss it the profile's status turns to Expired Attestation and health plans that rely on it can stall your credentialing.",
+    "Re-attesting takes a few minutes when nothing changed. It takes longer when a license, DEA certificate or malpractice policy renewed since last time, because the new copy has to be uploaded first. In June 2026 CAQH became DataSpring, powered by CAQH; the login and the steps stayed the same."
+  ],
+  onlineForm: {
+    label: "CAQH ProView (proview.caqh.org)",
+    url: "https://proview.caqh.org/"
+  },
+  beforeYouStart: [
+    "Your CAQH ProView username and password. Forgot them? Use the links on the login page; the reset goes to the email on your profile.",
+    "A current copy of every document that renewed since your last attestation: state license, DEA and state CDS certificates, malpractice face sheet, board certificate.",
+    "Any change since last time: new or closed practice location, new hospital privileges, new employer, phone, address or office hours.",
+    "The list of health plans you're joining or already in, so you can check they're authorized."
+  ],
+  sections: [
+    {
+      title: "When it's due",
+      fields: [
+        {
+          label: "Every 120 days",
+          required: true,
+          tip: "Counted from your last attestation. Illinois providers have 180 days. Set a calendar reminder for about 100 days after you attest, so a renewed document never catches you on the due date."
+        },
+        {
+          label: "Reminder emails",
+          required: false,
+          tip: "CAQH emails the address on your profile 15 days, 5 days and on the day before the attestation expires. If you never get them, check that the email on the profile is one you read."
+        },
+        {
+          label: "Quarterly directory email",
+          required: false,
+          tip: "DataSpring also sends a quarterly email asking you to confirm your directory details (locations, phone, accepting new patients). Some plans want this every 90 days, so answering it is worth the minute."
+        }
+      ]
+    },
+    {
+      title: "Review & Attest",
+      fields: [
+        {
+          label: "Review & Attest",
+          required: true,
+          tip: "Log in at proview.caqh.org and pick Review & Attest from the home page. It walks you through each section of the profile."
+        },
+        {
+          label: "Update what changed",
+          required: true,
+          tip: "Practice locations, hospital affiliations, employment, malpractice dates and contact details are the parts that drift. Click Save & Continue on every page you change."
+        },
+        {
+          label: "Supporting documents",
+          required: true,
+          tip: "Upload the new copy of anything that renewed: license, DEA, CDS, malpractice face sheet, board certificate. Put each in its own category. An expired document is the most common reason a re-attestation doesn't count."
+        },
+        {
+          label: "Attest",
+          required: true,
+          tip: "Clear any required fixes the review shows, then click Attest. The new 120-day clock starts from this date."
+        }
+      ]
+    },
+    {
+      title: "Authorization",
+      fields: [
+        {
+          label: "Authorize tab",
+          required: true,
+          tip: "Re-attesting doesn't give a new plan access. If a plan says it can't find you even though your profile is complete, it usually isn't authorized: add it on the Authorize tab, or choose global authorization."
+        }
+      ]
+    }
+  ],
+  steps: [
+    "Log in at proview.caqh.org.",
+    "Click Review & Attest on the home page.",
+    "Go through each section and update anything that changed, clicking Save & Continue.",
+    "Upload current copies of renewed documents: license, DEA, CDS, malpractice face sheet, board certificate.",
+    "Clear the required fixes, then click Attest.",
+    "On the Authorize tab, check every plan you're joining can see the profile.",
+    "If a plan has a pending application, ask it to pull your profile again. Set a reminder for 100 days from today."
+  ],
+  mistakes: [
+    "Attesting with an expired license, DEA certificate or malpractice face sheet still on file.",
+    "Changing a page and leaving without Save & Continue, so the change is lost.",
+    "Reminder emails going to an old work address nobody reads.",
+    "Assuming re-attesting signs you up with a new plan. It doesn't: the plan adds you to its roster, then you authorize it.",
+    "Waiting for the last day. If a document renewed, you need the new copy before you can attest."
+  ],
+  faqs: [
+    {
+      question: "How often do I have to re-attest on CAQH?",
+      answer:
+        "Every 120 days, or every 180 days if you practice in Illinois. Some plans also ask you to confirm directory details every 90 days through DataSpring's quarterly email."
+    },
+    {
+      question: "What does Expired Attestation mean?",
+      answer:
+        "Your last attestation is more than 120 days old. The profile is still there and nothing is deleted, but plans that rely on a current attestation can hold new applications and re-credentialing until you re-attest. Log in, update, upload current documents and attest; then ask any plan with a pending application to pull the profile again."
+    },
+    {
+      question: "A health plan says it can't see my CAQH profile. Why?",
+      answer:
+        "Usually the plan isn't authorized. Open the Authorize tab and add it, or choose global authorization. If it is authorized, check that your attestation isn't expired and that the plan has your correct CAQH Provider ID."
+    },
+    {
+      question: "Did DataSpring change how re-attestation works?",
+      answer:
+        "No. CAQH became DataSpring, powered by CAQH, in June 2026. The login at proview.caqh.org, your profile and the 120-day cycle stayed the same."
+    },
+    {
+      question: "How do I reach CAQH support?",
+      answer:
+        "Call 1-888-599-1771, Monday to Friday, 8 a.m. to 8 p.m. ET, or use chat after you log in."
+    },
+    {
+      question: "Can Filler re-attest for me?",
+      answer:
+        "No. Attesting is your legal statement and stays with you, and Filler never submits anything. What it does is fill the text fields you'd otherwise retype from facts you save once: a new practice address, license numbers and dates, malpractice policy details. That helps most when you update the same facts in CAQH, PECOS and each plan's portal."
+    }
+  ],
+  sources: [
+    {
+      label: "University of Kentucky CAPP: Credentialing & CAQH for Pharmacists (December 2026), reminder emails 15, 5 and 0 days before expiry",
+      url: "https://pharmacy.uky.edu/sites/default/files/2026-08/credentialing_caqh-v1.pdf"
+    },
+    {
+      label: "BCBS Illinois: CAQH ProView quick reference (180-day Illinois cycle)",
+      url: "https://www.bcbsil.com/docs/provider/il/network/credentialing/PR-QuickRef.pdf"
+    },
+    {
+      label: "CAQH ProView Practice Manager user guide (Re-Attestation and Expired Attestation statuses)",
+      url: "https://www.caqh.org/hubfs/43908627/drupal/solutions/proview/guide/practice-manager-user-guide.pdf"
+    },
+    {
+      label: "DataSpring Clinician Q&A (June 2026)",
+      url: "https://www.dataspring.com/hubfs/DataSpring%20Clinicians%20FAQs.pdf"
+    },
+    {
+      label: "CAQH ProView",
+      url: "https://proview.caqh.org/"
+    }
+  ]
+}
+
 const TEXAS_MEDICAID_ENROLLMENT: FormGuide = {
   slug: "texas-medicaid-provider-enrollment",
   name: "Texas Medicaid provider enrollment",
@@ -1541,6 +1692,7 @@ export const FORM_GUIDES: FormGuide[] = [
   DEA_REGISTRATION,
   MEDICARE_ENROLLMENT_855I,
   CAQH_PROVIEW,
+  CAQH_REATTESTATION,
   TEXAS_MEDICAID_ENROLLMENT,
   FLORIDA_MEDICAID_ENROLLMENT,
   NEW_YORK_MEDICAID_ENROLLMENT
