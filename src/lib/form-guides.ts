@@ -28,6 +28,8 @@ export type FormGuide = {
   datePublished: string
   dateModified: string
   intro: string[]
+  /** Questions people search for, answered in full near the top of the page. */
+  quickAnswers?: FormGuideFaq[]
   /** Where the form is filled online — the version Filler can fill. */
   onlineForm: { label: string; url: string }
   /** Paper/PDF alternative, if one exists. Filler does not fill PDFs. */
@@ -47,10 +49,22 @@ const NPI_APPLICATION: FormGuide = {
   description:
     "Step-by-step guide to the NPI application on NPPES. What every field asks, what to put for endpoint, taxonomy codes, Type 1 vs Type 2, and the paper CMS-10114 form.",
   datePublished: "2026-09-26",
-  dateModified: "2026-09-26",
+  dateModified: "2026-12-23",
   intro: [
     "A National Provider Identifier (NPI) is the 10-digit number every HIPAA-covered health care provider uses on claims and records. You apply once through NPPES, the CMS enumeration system, and the number stays with you through job and address changes.",
     "The online application is the fastest route. This guide walks through each section of it, what each field actually wants, and the fields people get stuck on — especially taxonomy codes and the optional endpoint section."
+  ],
+  quickAnswers: [
+    {
+      question: "What is an endpoint when applying for an NPI?",
+      answer:
+        "An endpoint is a secure electronic address where other providers can send you health data, such as a Direct messaging address or a FHIR URL. Your EHR vendor usually issues it. It is not your regular email or your website. The field is optional, so if you don't have one, leave it blank and add it later."
+    },
+    {
+      question: "Where is the National Provider Identifier (NPI) registration form?",
+      answer:
+        "Online, it's the application inside NPPES at nppes.cms.hhs.gov, which you open with an I&A account. On paper, it's form CMS-10114, mailed to the CMS NPI Enumerator. Both are free, and online is faster."
+    }
   ],
   onlineForm: {
     label: "NPPES (nppes.cms.hhs.gov)",
@@ -1495,12 +1509,19 @@ const NEW_YORK_MEDICAID_ENROLLMENT: FormGuide = {
   name: "New York Medicaid provider enrollment",
   title: "New York Medicaid provider enrollment: the eMedNY Provider Services Portal, step by step",
   description:
-    "How to enroll as a New York Medicaid provider in the Provider Services Portal (PSP): the NY.gov business account, FFS vs OPRA, the Application ID, the ETIN form, the $750 fee and its waivers, the 10-day staging limit and the 45-business-day window for returns.",
+    "How to enroll as a New York Medicaid provider in the Provider Services Portal (PSP): the NY.gov business account, FFS vs OPRA, the Application ID, how to fill in ETIN form 490602, the $750 fee and its waivers, the 10-day staging limit and the 45-business-day window for returns.",
   datePublished: "2026-10-30",
-  dateModified: "2026-10-30",
+  dateModified: "2026-12-23",
   intro: [
     "New York Medicaid enrollment now happens only online. New enrollments, reinstatements, changes of ownership and maintenance all go through the NYS Medicaid Provider Services Portal (PSP), and paper applications stopped being accepted after August 31, 2026. eMedNY, the state's Medicaid system, publishes the guides and forms.",
     "The PSP walks you through a list of steps under one Application ID: basic information, tax details, specialties and licenses, locations, owners, a yes/no checklist and supporting documents. A draft only stays in the portal for 10 calendar days, so gather everything below before you start."
+  ],
+  quickAnswers: [
+    {
+      question: "What is the ETIN Certification Statement for New Enrollments (form 490602)?",
+      answer:
+        "It's the notarized form in which you certify that the claims you send to New York Medicaid are true. Every new fee-for-service (billing) application needs it. Fill it in completely, sign it by hand in front of a notary, then upload it in the portal's Associate ETIN step. You don't need an ETIN yet: New York assigns one after your enrollment is approved."
+    }
   ],
   onlineForm: {
     label: "NYS Medicaid Provider Services Portal (eMedNY PSP page)",
@@ -1584,6 +1605,46 @@ const NEW_YORK_MEDICAID_ENROLLMENT: FormGuide = {
       ]
     },
     {
+      title: "ETIN Certification Statement (form 490602), field by field",
+      fields: [
+        {
+          label: "Field 1: Provider name",
+          required: true,
+          tip: "The provider whose signature is being notarized, or the name of the organization."
+        },
+        {
+          label: "Fields 2 and 3: NPI or tax ID",
+          required: true,
+          tip: "Enter your 10-digit NPI in field 2. Use field 3, the tax ID, only if you're exempt from having an NPI."
+        },
+        {
+          label: "Fields 4 and 5: Signature and date",
+          required: true,
+          tip: "The signature has to be original, in ink. Digital signatures aren't accepted. The date is the day the form was signed and notarized."
+        },
+        {
+          label: "Fields 6 and 7: Name, title and phone",
+          required: true,
+          tip: "Print the name and title of the person who signed in field 4, and give that person's phone number."
+        },
+        {
+          label: "Field 8: Email",
+          required: false,
+          tip: "The signer's email address, if there is one."
+        },
+        {
+          label: "Field 9: Notary",
+          required: true,
+          tip: "The notary completes and signs this part. It needs a seal or stamp, a readable commission expiration date and the provider's name as the person who appeared. Without the notary's part, the form can't be accepted."
+        },
+        {
+          label: "Uploading it in the portal",
+          required: true,
+          tip: "In the Associate ETIN step, select Add, choose New ETIN as the association type and save. Then add the signed form under Supporting Documents. This step is for individual fee-for-service (billing) providers."
+        }
+      ]
+    },
+    {
       title: "Associations, owners and checklist",
       fields: [
         {
@@ -1619,11 +1680,21 @@ const NEW_YORK_MEDICAID_ENROLLMENT: FormGuide = {
     "Leaving a draft \"In Process\" for more than 10 calendar days. The portal purges it and emails you.",
     "Having the credentialer click Submit. The provider has to submit from their own account, or the application comes back.",
     "Uploading the old eMedNY EFT Authorization form instead of accepting the EFT Agreement in the Payment Details step.",
-    "An ETIN form that isn't complete, signed and notarized.",
+    "An ETIN form that isn't complete, signed and notarized. White-out and red ink aren't allowed, and the provider has to initial any change.",
     "Missing the 45-business-day deadline on a return.",
     "Starting a revalidation before New York tells you to. Wait for the individual notice by email and mail."
   ],
   faqs: [
+    {
+      question: "How often do I renew the ETIN certification?",
+      answer:
+        "Every year. If it lapses, you lose electronic transactions with eMedNY, including ePACES and claims, until it's certified again."
+    },
+    {
+      question: "What if I'll bill under an ETIN that already exists?",
+      answer:
+        "Still send form 490602 with your enrollment application. After you're approved, send a new signed and notarized Certification Statement for Existing ETINs, form 490501."
+    },
     {
       question: "Can I still mail a paper New York Medicaid application?",
       answer:
@@ -1671,6 +1742,14 @@ const NEW_YORK_MEDICAID_ENROLLMENT: FormGuide = {
     {
       label: "eMedNY: Provider Services Portal FAQs",
       url: "https://www.emedny.org/PSP/FAQs/"
+    },
+    {
+      label: "eMedNY form 490602: ETIN Certification Statement for New Enrollments (PDF)",
+      url: "https://www.emedny.org/info/providerenrollment/ProviderMaintForms/490602_ETIN_CERTIFICATION_STATEMENT_FOR_NEW_ENROLLMENTS.pdf"
+    },
+    {
+      label: "eMedNY: ETIN certification FAQs",
+      url: "https://www.emedny.org/info/etin/"
     },
     {
       label: "Provider Services Portal User Guide (PDF)",

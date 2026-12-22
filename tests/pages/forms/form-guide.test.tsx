@@ -49,6 +49,23 @@ describe("form guides", () => {
     ).toBeInTheDocument()
   })
 
+  it("answers searched questions above the first install CTA", () => {
+    for (const slug of ["npi-application", "new-york-medicaid-provider-enrollment"]) {
+      const guide = getFormGuide(slug)!
+      const { unmount } = render(<FormGuidePage guide={guide} />)
+      const cta = screen.getByRole("heading", { name: "Credentialing again?" })
+
+      expect(guide.quickAnswers?.length).toBeGreaterThan(0)
+      for (const { question } of guide.quickAnswers!) {
+        const heading = screen.getByRole("heading", { level: 2, name: question })
+        expect(
+          heading.compareDocumentPosition(cta) & Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy()
+      }
+      unmount()
+    }
+  })
+
   it("lists every guide on the forms index", () => {
     render(<FormsIndexPage />)
 

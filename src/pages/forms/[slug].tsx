@@ -81,7 +81,7 @@ function buildJsonLd(guide: FormGuide) {
       },
       {
         "@type": "FAQPage",
-        mainEntity: guide.faqs.map((faq) => ({
+        mainEntity: [...(guide.quickAnswers ?? []), ...guide.faqs].map((faq) => ({
           "@type": "Question",
           name: faq.question,
           acceptedAnswer: { "@type": "Answer", text: faq.answer }
@@ -132,6 +132,12 @@ export default function FormGuidePage({ guide }: { guide: FormGuide }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+
+          {guide.quickAnswers?.map((item) => (
+            <Section key={item.question} title={item.question}>
+              <p>{item.answer}</p>
+            </Section>
+          ))}
 
           <CredentialingCta position="top" slug={guide.slug}>
             <h2>Credentialing again?</h2>
