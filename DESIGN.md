@@ -74,6 +74,7 @@ Green fields own whole page regions; colour is never a small accent on white.
 ### Primary
 - **Form green** (#0e7c57): hero and closing bands. White text only.
 - **Mint** (#d9f1e2): the clock strip.
+- **Ballpoint** (#b9c8ff) and **pink** (#ffb9c6): homepage form cards; ballpoint is also the price band.
 
 ### Secondary
 - **Pencil** (#ffc629): the install action, and the wordmark's bubble on green.
@@ -83,7 +84,7 @@ Green fields own whole page regions; colour is never a small accent on white.
 - **Sheet paper** (#f8fbf7), **graphite** (#24262b), **timing mark** (#101114).
 
 ### Named Rules
-**The One Action Rule.** Pencil yellow means the page's one main action: Add to Chrome, Fill this form, or buying the Filler Pass.
+**The One Action Rule.** A yellow button is the page's one main action: Add to Chrome, Fill this form, or buying the Filler Pass. On the homepage yellow is also the pencil itself: the stroke through the headline, stickers, one card, and the calculator band, where the button turns black.
 
 ## Typography
 
@@ -99,11 +100,11 @@ Green fields own whole page regions; colour is never a small accent on white.
 
 ## Layout
 
-Full-width bands in a 1240px column, left-aligned. Rows align to the timing track at the page edge. The demo owns the first screen: on a laptop the whole form, through the submit button, is visible without scrolling.
+Full-width bands in a 1240px column, left-aligned. Rows align to the timing track at the page edge. The headline owns the first screen at poster size, with tilted form cards beside it and the live demo starting at the fold. Homepage bands change colour one by one: green, yellow, paper, graphite, ballpoint, green (`home.css`).
 
 ## Elevation & Depth
 
-Flat print, with two exceptions: the hero paper sits above the green, and the pencil button has a soft shadow. No hard offset shadows.
+Flat print, with three exceptions: the hero paper and form cards sit above the green, and the pencil button has a soft shadow. No hard offset shadows.
 
 ## Shapes
 
@@ -133,6 +134,6 @@ Native radios restyled as numbered bubbles. The result always shows its arithmet
 
 ### Don't:
 - **Don't** add sound to any demo video.
-- **Don't** use pencil yellow for anything but the main action.
+- **Don't** use a yellow button for anything but the main action.
 - **Don't** show a real inbox, tabs or bookmarks in footage.
 - **Don't** invent testimonials, user counts or time-saved studies.

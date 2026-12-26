@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react"
 
+import { AnyForm, HeroCards, Pricing, Sticker } from "~components/landing/home-sections"
 import { FillRace } from "~components/landing/fill-race"
 import { InstallCta } from "~components/landing/install-cta"
 import { LandingBrand } from "~components/landing/landing-brand"
@@ -49,28 +50,34 @@ export default function IndexPage() {
               <LandingBrand />
               <div className="sheet-nav-links">
                 <a href="#proof">Recording</a>
+                <a href="#price">Price</a>
                 <a href="#privacy">Privacy</a>
                 <a href="/job-application-autofill">Job sites</a>
                 <a href="/blog">Blog</a>
               </div>
             </nav>
 
-            <div className="sheet-offer">
-              <div className="sheet-offer-copy">
-                <h1>You uploaded your resume. Now type it all again?</h1>
+            <div className="home-offer">
+              <div>
+                <h1>
+                  You uploaded your resume. Now{" "}
+                  <span className="home-struck">type it all</span>{" "}
+                  <span className="home-struck">again?</span>
+                </h1>
                 <p>
                   Save your details once. One click fills what Filler knows. You
                   check it and submit.
                 </p>
+                <div className="home-offer-action">
+                  <InstallCta
+                    className="sheet-cta"
+                    label="Add to Chrome, free to start"
+                    location="hero"
+                  />
+                  <span>No account needed</span>
+                </div>
               </div>
-              <div className="sheet-offer-action">
-                <InstallCta
-                  className="sheet-cta"
-                  label="Add to Chrome, free to start"
-                  location="hero"
-                />
-                <span>No account needed</span>
-              </div>
+              <HeroCards />
             </div>
 
             <div className="sheet-paper">
@@ -83,30 +90,25 @@ export default function IndexPage() {
           <div className="sheet-inner">
             <h2>What does your week cost you?</h2>
             <TimeSheet />
-            <div className="sheet-time-action">
-              <InstallCta
-                className="sheet-cta"
-                label="Add to Chrome, free to start"
-                location="time_sheet"
-              />
-              <p>
-                You get 20 free fills, then 5 a week. Filling forms all day?{" "}
-                <a
-                  href="/pass?from=time_sheet"
-                  onClick={() =>
-                    trackEvent("pass_click", { location: "time_sheet" })
-                  }>
-                  Filler Pass: unlimited fills, $9 for 30 days
-                </a>
-              </p>
-            </div>
+            <InstallCta
+              className="sheet-cta home-cta-dark"
+              label="Add to Chrome, free to start"
+              location="time_sheet"
+            />
           </div>
         </section>
+
+        <AnyForm />
 
         <section className="sheet-proof" id="proof">
           <div className="sheet-inner">
             <h2>The real extension, at real speed.</h2>
-            <DemoVideo />
+            <div className="home-video">
+              <DemoVideo />
+              <Sticker className="home-video-sticker" tone="pencil">
+                Not sped up
+              </Sticker>
+            </div>
             <p id="handles">
               On live{" "}
               <a href="/job-application-autofill">Greenhouse, Lever and Ashby</a>{" "}
@@ -115,6 +117,8 @@ export default function IndexPage() {
             </p>
           </div>
         </section>
+
+        <Pricing />
 
         <section className="sheet-close">
           <div className="sheet-inner sheet-close-inner">

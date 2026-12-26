@@ -1,0 +1,539 @@
+/* Homepage only: oversized headline, tilted form scraps, colour cards, pass ticket. */
+
+.sheet {
+  --ballpoint: #b9c8ff;
+  --pink: #ffb9c6;
+}
+
+/* Hero */
+
+.home-offer {
+  align-items: center;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  padding: 20px 0 52px;
+}
+
+.sheet .home-offer h1 {
+  font-size: clamp(52px, min(8.2vw, 15vh), 116px);
+  letter-spacing: -0.02em;
+  line-height: 0.94;
+  text-wrap: wrap;
+}
+
+.home-struck {
+  position: relative;
+  white-space: nowrap;
+}
+
+.home-struck::after {
+  /* One pencil stroke through the words you no longer type. */
+  animation: home-strike 420ms cubic-bezier(0.3, 0, 0.2, 1) 500ms both;
+  background: var(--pencil);
+  border-radius: 40% 60% 50% 50%;
+  content: "";
+  height: 0.12em;
+  left: -0.06em;
+  position: absolute;
+  right: -0.06em;
+  top: 0.52em;
+  transform: rotate(-2deg);
+  transform-origin: left center;
+}
+
+.home-struck + .home-struck::after {
+  animation-delay: 860ms;
+  transform: rotate(1.5deg);
+}
+
+@keyframes home-strike {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.home-offer p {
+  font-size: 21px;
+  line-height: 1.4;
+  margin-top: 22px;
+  max-width: 44ch;
+}
+
+.home-offer-action {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+}
+
+.home-offer-action > span {
+  font-size: 15px;
+}
+
+.home-cards {
+  height: 470px;
+  position: relative;
+}
+
+.home-scrap {
+  border-radius: 10px;
+  box-shadow: 0 14px 30px rgba(6, 48, 33, 0.34);
+  color: var(--track);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 22px;
+  position: absolute;
+}
+
+.home-scrap span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.home-scrap b {
+  font-size: 25px;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.12;
+  margin-top: 4px;
+}
+
+.home-scrap b + span {
+  margin-top: 14px;
+}
+
+.home-scrap.is-blue {
+  background: var(--ballpoint);
+  right: 0;
+  top: 0;
+  transform: rotate(6deg);
+  width: 260px;
+}
+
+.home-scrap.is-blue b {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.home-scrap.is-paper {
+  background: #fff;
+  left: 0;
+  top: 136px;
+  transform: rotate(-5deg);
+  width: 310px;
+}
+
+.home-scrap.is-pink {
+  background: var(--pink);
+  bottom: 0;
+  right: 6px;
+  transform: rotate(3deg);
+  width: 300px;
+}
+
+.home-sticker {
+  align-items: center;
+  display: flex;
+  font-size: 19px;
+  font-stretch: 75%;
+  font-weight: 800;
+  height: 124px;
+  justify-content: center;
+  line-height: 1.02;
+  padding: 18px;
+  text-align: center;
+  width: 124px;
+}
+
+.home-sticker.is-pencil {
+  background: var(--pencil);
+  color: var(--track);
+}
+
+.home-sticker.is-eraser {
+  background: var(--pink);
+  color: var(--track);
+}
+
+.home-cards-sticker {
+  bottom: 2px;
+  left: 0;
+  position: absolute;
+  transform: rotate(-10deg);
+}
+
+/* Yellow band: the calculator */
+
+.sheet .sheet-time {
+  background: var(--pencil);
+  color: var(--track);
+}
+
+.sheet .sheet-time h2,
+.sheet .home-any h2,
+.sheet .home-price h2,
+.sheet .sheet-close h2,
+.sheet .sheet-proof h2 {
+  font-size: clamp(42px, 6.6vw, 92px);
+  line-height: 0.96;
+}
+
+.sheet-time .sheet-grid-option span {
+  border-color: var(--track);
+  color: var(--track);
+}
+
+.sheet-time .sheet-grid-option:hover span {
+  background: #ffe08a;
+}
+
+.sheet-time .sheet-grid-option input:checked + span {
+  background: var(--track);
+  color: #fff;
+}
+
+.sheet-time .sheet-grid-option input:focus-visible + span {
+  outline-color: var(--track);
+}
+
+.sheet-time .sheet-result-time {
+  font-size: clamp(72px, 12vw, 172px);
+  line-height: 0.88;
+}
+
+.sheet-time .sheet-result-math {
+  color: var(--track);
+}
+
+.sheet .home-cta-dark {
+  background: var(--track);
+  color: #fff !important;
+  margin-top: 28px;
+}
+
+.sheet .home-cta-dark:hover {
+  background: #2d3036;
+}
+
+/* Same answer, four wordings */
+
+.home-any {
+  background: var(--paper);
+  overflow: hidden;
+  padding: 104px 0 112px;
+}
+
+.home-any h2 {
+  max-width: 15em;
+}
+
+.home-any-cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  list-style: none;
+  margin: 56px 0 0;
+  padding: 0;
+}
+
+.home-any-card {
+  border-radius: 14px;
+  color: var(--track);
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 22px;
+}
+
+.home-any-card.is-blue {
+  background: var(--ballpoint);
+  transform: rotate(-2.5deg);
+}
+
+.home-any-card.is-pink {
+  background: var(--pink);
+  transform: translateY(16px) rotate(1.5deg);
+}
+
+.home-any-card.is-yellow {
+  background: var(--pencil);
+  transform: rotate(-1.2deg);
+}
+
+.home-any-card.is-green {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(14px) rotate(2.5deg);
+}
+
+.home-any-asks {
+  font-size: 28px;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 1.05;
+  margin: 18px 0 20px !important;
+}
+
+.home-any-answer {
+  background: #fff;
+  border-radius: 6px;
+  color: var(--track);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: auto !important;
+  overflow-wrap: anywhere;
+  padding: 10px;
+}
+
+.home-any-saved {
+  align-items: center;
+  display: flex;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 8px;
+  margin-top: 12px !important;
+}
+
+.home-any-saved i {
+  background: currentColor;
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 10px;
+  width: 16px;
+}
+
+/* Recording */
+
+.home-video {
+  position: relative;
+}
+
+.home-video-sticker {
+  position: absolute;
+  right: -34px;
+  top: -44px;
+  transform: rotate(10deg);
+}
+
+/* Price */
+
+.home-price {
+  background: var(--ballpoint);
+  color: var(--track);
+  overflow: hidden;
+  padding: 104px 0;
+}
+
+.home-price-inner {
+  align-items: center;
+  display: grid;
+  gap: 64px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.home-price-bubbles {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(10, 46px);
+  margin: 32px 0 34px;
+}
+
+.home-price-bubbles span {
+  align-items: center;
+  border: 2px solid var(--track);
+  border-radius: 50%;
+  display: flex;
+  font-size: 14px;
+  font-stretch: 75%;
+  font-weight: 700;
+  height: 31px;
+  justify-content: center;
+}
+
+.home-ticket {
+  background:
+    radial-gradient(circle at 0 50%, transparent 17px, #fff 18px) left / 51% 100%
+      no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 17px, #fff 18px) right / 51%
+      100% no-repeat;
+  border-radius: 14px;
+  color: var(--track);
+  display: flex;
+  flex-direction: column;
+  padding: 32px 44px;
+  text-decoration: none;
+  transform: rotate(4deg);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-ticket:hover {
+  transform: rotate(2deg);
+}
+
+.home-ticket-name {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.home-ticket-price {
+  color: var(--green);
+  font-size: clamp(110px, 13vw, 180px);
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  margin: 8px 0 14px;
+}
+
+.home-ticket-terms {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-ticket-more {
+  font-weight: 700;
+  margin-top: 16px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 1100px) {
+  .home-any-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-any-card {
+    min-height: 260px;
+  }
+
+  .home-video-sticker {
+    right: -8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .home-offer {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 14px 0 32px;
+  }
+
+  .sheet .home-offer h1 {
+    font-size: clamp(50px, 16.5vw, 96px);
+  }
+
+  .home-offer p {
+    font-size: 18px;
+    margin-top: 16px;
+  }
+
+  .home-offer-action {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  .home-offer-action .sheet-cta {
+    justify-content: center;
+  }
+
+  .home-cards {
+    height: 388px;
+    margin: 0 auto;
+    max-width: 400px;
+    width: 100%;
+  }
+
+  .home-scrap {
+    padding: 14px 16px;
+  }
+
+  .home-scrap b {
+    font-size: 20px;
+  }
+
+  .home-scrap span {
+    font-size: 14px;
+  }
+
+  .home-scrap.is-blue {
+    width: 212px;
+  }
+
+  .home-scrap.is-blue b {
+    font-size: 42px;
+  }
+
+  .home-scrap.is-paper {
+    top: 112px;
+    width: 250px;
+  }
+
+  .home-scrap.is-pink {
+    width: 216px;
+  }
+
+  .home-sticker {
+    font-size: 15px;
+    height: 94px;
+    padding: 12px;
+    width: 94px;
+  }
+
+  .home-any,
+  .home-price {
+    padding: 64px 0 72px;
+  }
+
+  .home-any-cards {
+    margin-top: 36px;
+  }
+
+  .home-price-inner {
+    gap: 44px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-price-bubbles {
+    gap: 6px;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    max-width: 480px;
+  }
+
+  .home-price-bubbles span {
+    font-size: 12px;
+    height: 22px;
+  }
+
+  .home-ticket {
+    max-width: 400px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home-any-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-any-card {
+    min-height: 220px;
+  }
+
+  .home-any-card.is-pink,
+  .home-any-card.is-green {
+    transform: rotate(1.2deg);
+  }
+
+  .home-any-card.is-blue {
+    transform: rotate(-1.2deg);
+  }
+}

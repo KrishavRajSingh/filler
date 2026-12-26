@@ -6,6 +6,7 @@ import { Archivo } from "next/font/google"
 import { UmamiScript } from "~components/analytics/umami-script"
 import "~components/landing/landing.css"
 import "~components/landing/sheet.css"
+import "~components/landing/home.css"
 import "~style.css"
 
 const archivo = Archivo({

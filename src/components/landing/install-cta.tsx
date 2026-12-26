@@ -13,6 +13,7 @@ export type InstallCtaLocation =
   | "ats-guide"
   | "vs"
   | "time_sheet"
+  | "pricing"
   | "pass"
 
 function ChromeIcon() {

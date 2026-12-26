@@ -179,37 +179,6 @@
   text-decoration: underline;
 }
 
-.sheet-hero h1 {
-  font-size: clamp(32px, 3.4vw, 46px);
-}
-
-.sheet-offer {
-  align-items: center;
-  display: flex;
-  gap: 40px;
-  justify-content: space-between;
-  margin: 4px 0 20px;
-}
-
-.sheet-offer p {
-  font-size: 18px;
-  line-height: 1.4;
-  margin-top: 8px;
-  max-width: 62ch;
-}
-
-.sheet-offer-action {
-  align-items: center;
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  gap: 6px;
-}
-
-.sheet-offer-action > span {
-  font-size: 14px;
-}
-
 .sheet-cta {
   align-items: center;
   background: var(--pencil);
@@ -678,20 +647,6 @@
   max-width: 60ch;
 }
 
-.sheet-time-action {
-  align-items: center;
-  border-top: 1px solid var(--mint-line);
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  margin-top: 44px;
-  padding-top: 26px;
-}
-
-.sheet-time-action a {
-  font-weight: 700;
-}
-
 /* Recording */
 
 .sheet-proof {
@@ -760,14 +715,6 @@
 @media (min-width: 901px) and (max-height: 820px) {
   .sheet-nav {
     padding: 12px 0;
-  }
-
-  .sheet-offer {
-    margin: 0 0 14px;
-  }
-
-  .sheet-offer p {
-    font-size: 17px;
   }
 
   .sheet-cta:not(.sheet-cta-small) {
@@ -854,23 +801,6 @@
 
   .sheet-hero {
     padding-bottom: 40px;
-  }
-
-  .sheet-offer {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .sheet-offer-action {
-    align-items: stretch;
-    text-align: center;
-    width: 100%;
-  }
-
-  .sheet-offer-action .sheet-cta {
-    justify-content: center;
-    width: 100%;
   }
 
   .sheet-clocks {

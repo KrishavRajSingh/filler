@@ -128,7 +128,7 @@ export function FillRace() {
           play()
         }
       },
-      { threshold: 0.15 }
+      { threshold: 0.35 }
     )
     if (rootRef.current) observer.observe(rootRef.current)
     return () => {
