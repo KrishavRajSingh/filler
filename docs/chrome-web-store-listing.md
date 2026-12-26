@@ -12,17 +12,17 @@ Based on [Chrome's listing guidance](https://developer.chrome.com/docs/webstore/
 ## Title
 
 ```
-Filler – fill forms from your profile
+Filler: AI Form Filler, Autofill Job Applications & Google Forms
 ```
 
-Clear function + searchable terms. Brand stays first.
+From 0.0.15. The old name ("fill forms from your profile") was missing from the first ~40 store results for "job application autofill", "ai form filler", "google forms autofill" and "resume autofill" (checked 2026-12-27); rivals with zero ratings rank there because the words are in their names.
 
 ---
 
 ## Short description (132 characters max — shows in search)
 
 ```
-Fill web forms from a saved profile. One click for Google Forms, job apps, Ashby, Tally, and signups.
+Autofill job applications, Google Forms and signups in one click from a profile you save once. Reads each question, flags guesses.
 ```
 
 **Why:** Pain + what it is + where people search for this. No jargon. Names real sites people actually use.

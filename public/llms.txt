@@ -17,6 +17,7 @@
 - [Greenhouse autofill](https://filler.live/autofill/greenhouse)
 - [Lever autofill](https://filler.live/autofill/lever)
 - [Ashby autofill](https://filler.live/autofill/ashby)
+- [How to autofill Google Forms](https://filler.live/autofill/google-forms)
 - [Form guides](https://filler.live/forms): step-by-step guides for long provider forms
 - [NPI application](https://filler.live/forms/npi-application)
 - [DEA registration, Form 224](https://filler.live/forms/dea-registration-form-224)

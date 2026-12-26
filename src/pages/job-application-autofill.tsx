@@ -129,7 +129,8 @@ export default function JobApplicationAutofillPage() {
               ))}
             </ul>
             <p>
-              It also fills Google Forms, signup pages and most other web forms.
+              It also fills <a href="/autofill/google-forms">Google Forms</a>, signup
+              pages and most other web forms.
             </p>
           </Section>
 

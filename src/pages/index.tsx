@@ -153,6 +153,9 @@ export default function IndexPage() {
                 <a href="/forms">Form guides</a>
               </span>
               <span>
+                <a href="/autofill/google-forms">Google Forms autofill</a>
+              </span>
+              <span>
                 <a href="/job-application-autofill">Job application autofill</a>
               </span>
               <span>© {new Date().getFullYear()} Filler</span>
