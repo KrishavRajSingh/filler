@@ -7,6 +7,8 @@ import {
 } from "~lib/extension-messages"
 import {
   activatePass,
+  FREE_START_FILLS,
+  FREE_WEEKLY_FILLS,
   getFillAllowance,
   type FillAllowance
 } from "~lib/fill-quota"
@@ -141,7 +143,7 @@ export function PopupApp() {
         <button
           disabled={status === "filling" || status === "loading-profile"}
           onClick={fillCurrentForm}
-          style={primaryButtonStyle}>
+          style={allowance?.left === 0 ? secondaryButtonStyle : primaryButtonStyle}>
           {hasProfile ? "Fill this form" : "Add resume or LinkedIn"}
         </button>
         <button onClick={openProfileEditor} style={secondaryButtonStyle}>
@@ -166,21 +168,17 @@ export function PopupApp() {
         </p>
       ) : null}
 
-      {hasProfile && allowance ? (
-        <p style={{ color: "#4a4f57", fontSize: 13, margin: "12px 0 0" }}>
-          {allowanceText(allowance)}
-        </p>
-      ) : null}
+      {hasProfile && allowance ? <AllowanceRow allowance={allowance} /> : null}
 
       {hasProfile && allowance && allowance.left <= 5 ? (
         <div style={passOfferStyle}>
-          <p style={{ fontWeight: 900, margin: "0 0 4px" }}>
+          <p style={{ color: "#0a5c41", fontSize: 17, fontWeight: 800, margin: "0 0 4px" }}>
             Unlimited fills for 30 days, $9
           </p>
           <p style={{ color: "#4a4f57", margin: "0 0 10px" }}>
             Pay once. It never auto-renews.
           </p>
-          <button onClick={openPass} style={primaryButtonStyle}>
+          <button onClick={openPass} style={{ ...primaryButtonStyle, width: "100%" }}>
             Get the Filler Pass
           </button>
           <form
@@ -212,6 +210,36 @@ export function PopupApp() {
         </div>
       ) : null}
     </main>
+  )
+}
+
+// Free fills as answer-sheet bubbles: a used one is filled in.
+function AllowanceRow({ allowance }: { allowance: FillAllowance }) {
+  const total = allowance.weekly ? FREE_WEEKLY_FILLS : FREE_START_FILLS
+  const used = allowance.passUntil ? 0 : total - allowance.left
+  return (
+    <div style={{ margin: "14px 0 0" }}>
+      {allowance.passUntil ? null : (
+        <div
+          aria-hidden="true"
+          style={{ display: "grid", gap: 6, gridTemplateColumns: "repeat(10, 1fr)" }}>
+          {Array.from({ length: total }, (_, index) => (
+            <span
+              key={index}
+              style={{
+                background: index < used ? "#24262b" : "#fff",
+                border: `1.5px solid ${index < used ? "#24262b" : "#0e7c57"}`,
+                borderRadius: "50%",
+                height: 12
+              }}
+            />
+          ))}
+        </div>
+      )}
+      <p style={{ color: "#24262b", fontSize: 13, fontWeight: 600, margin: "8px 0 0" }}>
+        {allowanceText(allowance)}
+      </p>
+    </div>
   )
 }
 
@@ -264,11 +292,10 @@ const secondaryButtonStyle = {
 } satisfies React.CSSProperties
 
 const passOfferStyle = {
-  background: "#fff",
-  border: "1px solid #a9d9bf",
-  borderRadius: 12,
+  background: "#d9f1e2",
+  borderRadius: 8,
   fontSize: 13,
   lineHeight: 1.4,
-  margin: "10px 0 0",
-  padding: 12
+  margin: "14px 0 0",
+  padding: 14
 } satisfies React.CSSProperties

@@ -1191,3 +1191,110 @@
 .landing-bye-reason {
   border-color: var(--line);
 }
+
+/* ── Answer-sheet brand on every page (DESIGN.md), 12-26. Was beige with a serif. ── */
+
+.landing {
+  --bg: #f8fbf7;
+  --ink: #24262b;
+  --muted: #4a4f57;
+  --faint: #626870;
+  --line: #a9d9bf;
+  --dark: #0a5c41;
+  --serif: var(--sheet-font), system-ui, sans-serif;
+  --sans: var(--sheet-font), system-ui, sans-serif;
+  --mono: var(--sheet-font), system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.landing h1,
+.landing h2 {
+  font-stretch: 75%;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-wrap: balance;
+  word-spacing: 0.06em;
+}
+
+.landing .landing-doc-section h2 {
+  font-size: clamp(25px, 3vw, 32px);
+}
+
+/* The nav and page title sit on one full-width green field. */
+.landing-doc .landing-nav,
+.landing-doc .landing-doc-header {
+  background: #0e7c57;
+  border: 0;
+  box-shadow: 0 0 0 100vmax #0e7c57;
+  clip-path: inset(0 -100vmax);
+  color: #fff;
+  margin: 0;
+}
+
+.landing-doc .landing-nav {
+  padding: 22px 0 14px;
+}
+
+.landing-doc .landing-doc-header {
+  padding: 26px 0 44px;
+}
+
+.landing-doc .landing-doc-header :is(h1, p, a, span, time),
+.landing-doc .landing-nav a {
+  color: #fff;
+}
+
+.landing-doc .landing-nav .brand-mark {
+  --brand-bubble: #ffc629;
+}
+
+.landing-doc .landing-doc-title {
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 1;
+  max-width: 18ch;
+}
+
+.landing-doc .landing-doc-header .landing-section-tag {
+  display: none;
+}
+
+.landing a.landing-btn,
+.landing button.landing-btn,
+.landing .landing-guide-cta a.landing-btn {
+  background: #ffc629;
+  border-color: #ffc629;
+  border-radius: 6px;
+  color: #101114;
+  font-size: 16px;
+  font-weight: 700;
+  padding: 14px 22px;
+}
+
+.landing a.landing-btn:hover,
+.landing button.landing-btn:hover {
+  background: #ffd45c;
+  border-color: #ffd45c;
+}
+
+.landing :focus-visible {
+  box-shadow: 0 0 0 5px #101114;
+  outline: 3px solid #ffc629;
+  outline-offset: 2px;
+}
+
+.landing.landing-doc {
+  padding-top: 0;
+}
+
+.landing button.landing-btn.landing-bye-reason {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+  font-size: 15px;
+  padding: 10px 16px;
+}
+
+.landing button.landing-btn.landing-bye-reason:hover {
+  background: #d9f1e2;
+}

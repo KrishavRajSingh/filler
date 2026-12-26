@@ -65,7 +65,7 @@ components:
 
 ## Overview
 
-A US optical answer sheet: form-green printing, paper, graphite marks and black timing marks down the edge. It lives on the homepage (`src/components/landing/sheet.css`, scoped under `.sheet`). SEO pages still use the older grey look in `landing.css` and share only the wordmark. Everything is built to show a form being filled, then let the visitor read the marks.
+A US optical answer sheet: form-green printing, paper, graphite marks and black timing marks down the edge. It lives on the homepage (`src/components/landing/sheet.css`, scoped under `.sheet`). Every other page uses the same brand through the last block of `landing.css`: nav and title on a full-width green field, paper below. Everything is built to show a form being filled, then let the visitor read the marks.
 
 ## Colors
 
@@ -83,7 +83,7 @@ Green fields own whole page regions; colour is never a small accent on white.
 - **Sheet paper** (#f8fbf7), **graphite** (#24262b), **timing mark** (#101114).
 
 ### Named Rules
-**The One Action Rule.** Pencil yellow means Add to Chrome. Nothing else that is clickable gets it.
+**The One Action Rule.** Pencil yellow means the page's one main action: Add to Chrome, Fill this form, or buying the Filler Pass.
 
 ## Typography
 
@@ -133,6 +133,6 @@ Native radios restyled as numbered bubbles. The result always shows its arithmet
 
 ### Don't:
 - **Don't** add sound to any demo video.
-- **Don't** use pencil yellow for anything but the install action.
+- **Don't** use pencil yellow for anything but the main action.
 - **Don't** show a real inbox, tabs or bookmarks in footage.
 - **Don't** invent testimonials, user counts or time-saved studies.
