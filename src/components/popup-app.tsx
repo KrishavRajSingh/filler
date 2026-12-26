@@ -5,6 +5,11 @@ import {
   MESSAGE_RUN_FILL,
   type RunFillResponse
 } from "~lib/extension-messages"
+import {
+  activatePass,
+  getFillAllowance,
+  type FillAllowance
+} from "~lib/fill-quota"
 import type { UserProfile } from "~lib/fill-schemas"
 import {
   getStoredProfile,
@@ -19,7 +24,9 @@ export function PopupApp() {
   const [profile, setProfile] = useState<UserProfile | null>(null)
   const [status, setStatus] = useState<FillStatus>("loading-profile")
   const [message, setMessage] = useState("")
-  const [showPassOffer, setShowPassOffer] = useState(false)
+  const [allowance, setAllowance] = useState<FillAllowance | null>(null)
+  const [passKey, setPassKey] = useState("")
+  const [keyMessage, setKeyMessage] = useState("")
 
   useEffect(() => {
     getStoredProfile()
@@ -31,7 +38,16 @@ export function PopupApp() {
         setStatus("error")
         setMessage("Could not load your local profile.")
       })
+    void refreshAllowance()
   }, [])
+
+  function refreshAllowance() {
+    return getFillAllowance()
+      .then(setAllowance)
+      .catch(() => {
+        // The background still checks the limit; the popup only shows it.
+      })
+  }
 
   function openProfileEditor() {
     chrome.runtime.openOptionsPage()
@@ -44,7 +60,6 @@ export function PopupApp() {
     }
 
     setStatus("filling")
-    setShowPassOffer(false)
 
     try {
       setMessage("Reading visible fields...")
@@ -52,29 +67,43 @@ export function PopupApp() {
 
       setStatus(response.ok ? "ready" : "error")
       setMessage(response.message)
+      void refreshAllowance()
+
+      if (response.ok === false && response.limitReached) {
+        trackExtensionEvent("limit_hit")
+        trackExtensionEvent("pass_offer_shown", { trigger: "limit" })
+        return
+      }
       // 11-12: the pass offer was never shown in 30 days; this counts fills so we know if users fill job forms at all
       trackExtensionEvent("fill_done", {
         ok: response.ok ? 1 : 0,
         jobPage: response.ok && response.jobPage ? 1 : 0,
         longAnswers: response.ok ? response.longAnswers : 0
       })
-
-      if (response.ok && (response.jobPage || response.longAnswers > 0)) {
-        setShowPassOffer(true)
-        trackExtensionEvent("pass_offer_shown", {
-          longAnswers: response.longAnswers,
-          trigger: response.longAnswers > 0 ? "long_answer" : "job_page"
-        })
-      }
     } catch {
       setStatus("error")
       setMessage("Could not fill this form. Please try again.")
     }
   }
 
-  function openJobHuntPass() {
+  async function submitPassKey(event: React.FormEvent) {
+    event.preventDefault()
+    setKeyMessage("Checking...")
+    const result = await activatePass(passKey)
+    if (result.ok === false) {
+      setKeyMessage(result.message)
+      return
+    }
+    trackExtensionEvent("pass_activated")
+    setKeyMessage("")
+    setMessage("")
+    setStatus("ready")
+    await refreshAllowance()
+  }
+
+  function openPass() {
     trackExtensionEvent("pass_click", { location: "extension" })
-    chrome.tabs.create({ url: absoluteUrl("/pass?from=extension") })
+    chrome.tabs.create({ url: absoluteUrl("/pass?from=limit") })
   }
 
   const hasProfile = profile ? hasProfileContent(profile) : false
@@ -137,22 +166,64 @@ export function PopupApp() {
         </p>
       ) : null}
 
-      {showPassOffer ? (
+      {hasProfile && allowance ? (
+        <p style={{ color: "#4a4f57", fontSize: 13, margin: "12px 0 0" }}>
+          {allowanceText(allowance)}
+        </p>
+      ) : null}
+
+      {hasProfile && allowance && allowance.left <= 5 ? (
         <div style={passOfferStyle}>
           <p style={{ fontWeight: 900, margin: "0 0 4px" }}>
-            Tailor your answers to the job post
+            Unlimited fills for 30 days, $9
           </p>
           <p style={{ color: "#4a4f57", margin: "0 0 10px" }}>
-            Filler writes answers from your profile only. The Job Hunt Pass
-            reads the job post too. $5 for 30 days, never auto-renews.
+            Pay once. It never auto-renews.
           </p>
-          <button onClick={openJobHuntPass} style={secondaryButtonStyle}>
-            See the Job Hunt Pass
+          <button onClick={openPass} style={primaryButtonStyle}>
+            Get the Filler Pass
           </button>
+          <form
+            onSubmit={submitPassKey}
+            style={{ display: "flex", gap: 6, margin: "12px 0 0" }}>
+            <input
+              aria-label="Pass key"
+              onChange={(event) => setPassKey(event.target.value)}
+              placeholder="Have a key? Paste it"
+              style={{
+                border: "1px solid #a9d9bf",
+                borderRadius: 6,
+                flex: 1,
+                font: "inherit",
+                minWidth: 0,
+                padding: "8px 10px"
+              }}
+              value={passKey}
+            />
+            <button style={{ ...secondaryButtonStyle, padding: "8px 12px" }} type="submit">
+              Use key
+            </button>
+          </form>
+          {keyMessage ? (
+            <p role="status" style={{ margin: "8px 0 0" }}>
+              {keyMessage}
+            </p>
+          ) : null}
         </div>
       ) : null}
     </main>
   )
+}
+
+export function allowanceText(allowance: FillAllowance): string {
+  const day = (time: number) =>
+    new Date(time).toLocaleDateString(undefined, { day: "numeric", month: "short" })
+  if (allowance.passUntil) return `Unlimited fills until ${day(allowance.passUntil)}.`
+  const fills = `${allowance.left} free ${allowance.left === 1 ? "fill" : "fills"} left`
+  if (!allowance.weekly) return `${fills}.`
+  return allowance.resetsAt
+    ? `${fills} this week. 5 more on ${day(allowance.resetsAt)}.`
+    : `${fills} this week.`
 }
 
 function runFillInBackground(profile: UserProfile) {

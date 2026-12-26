@@ -20,7 +20,7 @@ const TOOLS = [
   {
     name: "Filler",
     href: "/",
-    price: "Free; Job Hunt Pass $5 for 30 days (coming soon)",
+    price: "20 free fills, then 5 a week; $9 for 30 days unlimited",
     account: "No",
     scope: "Any web form",
     submit: "You"
@@ -63,7 +63,7 @@ const FAQS = [
   {
     question: "Which job application autofill is free?",
     answer:
-      "Filler and Simplify Copilot both autofill for free. Jobright's free plan reportedly caps autofills per day. LazyApply is paid."
+      "Simplify Copilot autofills for free with an account. Filler gives 20 free fills, then 5 a week, without one. Jobright's free plan reportedly caps autofills per day. LazyApply is paid."
   },
   {
     question: "Should I use an auto-apply bot?",
@@ -134,7 +134,7 @@ export default function BestJobApplicationAutofill() {
         <ComparisonCta />
         <ComparisonSection title="How to choose">
           <ul className="landing-guide-list">
-            <li>Only want forms filled, free, no account: Filler.</li>
+            <li>Only want forms filled, no account: Filler.</li>
             <li>Want a job board and tracker with autofill: Simplify.</li>
             <li>Want AI to pick jobs and tailor resumes: Jobright.</li>
             <li>Type the same text all day across apps: Magical.</li>

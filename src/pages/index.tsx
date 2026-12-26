@@ -13,7 +13,7 @@ const DEMO_VIDEO_URL = "/demo/filler-fill.mp4"
 const DEMO_POSTER_URL = "/demo/filler-fill-poster.jpg"
 
 const HOME_DESCRIPTION =
-  "Free Chrome extension that autofills job applications, Google Forms and signups from a profile you save once. Reuses past answers, flags guesses."
+  "Chrome extension, free to start, that autofills job applications, Google Forms and signups from a profile you save once. Reuses past answers, flags guesses."
 
 const HOME_JSON_LD = {
   "@context": "https://schema.org",
@@ -66,7 +66,7 @@ export default function IndexPage() {
               <div className="sheet-offer-action">
                 <InstallCta
                   className="sheet-cta"
-                  label="Add to Chrome, it's free"
+                  label="Add to Chrome, free to start"
                   location="hero"
                 />
                 <span>No account needed</span>
@@ -86,17 +86,17 @@ export default function IndexPage() {
             <div className="sheet-time-action">
               <InstallCta
                 className="sheet-cta"
-                label="Add to Chrome, it's free"
+                label="Add to Chrome, free to start"
                 location="time_sheet"
               />
               <p>
-                Applying a lot? Get long answers written for the job post.{" "}
+                You get 20 free fills, then 5 a week. Filling forms all day?{" "}
                 <a
                   href="/pass?from=time_sheet"
                   onClick={() =>
                     trackEvent("pass_click", { location: "time_sheet" })
                   }>
-                  Job Hunt Pass, $5 for 30 days
+                  Filler Pass: unlimited fills, $9 for 30 days
                 </a>
               </p>
             </div>
@@ -122,7 +122,7 @@ export default function IndexPage() {
             <div className="sheet-close-action">
               <InstallCta
                 className="sheet-cta"
-                label="Add to Chrome, it's free"
+                label="Add to Chrome, free to start"
                 location="footer"
               />
               <details className="sheet-beta" id="waitlist">

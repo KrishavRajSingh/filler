@@ -117,7 +117,7 @@ export default function AtsAutofillPage({ guide }: { guide: AtsGuide }) {
           <aside className="landing-doc-section landing-guide-cta">
             <h2>Fill your next {guide.name} application in one click</h2>
             <p>
-              Free, no account. Save your details once, open the application,
+              Free to start, no account. Save your details once, open the application,
               click Fill. You review every field and submit it yourself.
             </p>
             <InstallCta className="landing-btn" location="ats-guide" showMeta />

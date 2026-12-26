@@ -33,7 +33,7 @@ export const ATS_GUIDES: AtsGuide[] = [
     name: "Greenhouse",
     title: "Greenhouse autofill: fill Greenhouse job applications in one click",
     description:
-      "Free Chrome extension that fills Greenhouse job applications from a profile you save once: name, email, phone, location, LinkedIn. Tested on a live Greenhouse form.",
+      "Chrome extension, free to start, that fills Greenhouse job applications from a profile you save once: name, email, phone, location, LinkedIn. Tested on a live Greenhouse form.",
     datePublished: TESTED,
     dateModified: TESTED,
     urlPattern: "job-boards.greenhouse.io/<company>/jobs/<id> or boards.greenhouse.io",
@@ -83,7 +83,7 @@ export const ATS_GUIDES: AtsGuide[] = [
     name: "Lever",
     title: "Lever autofill: fill Lever job applications in one click",
     description:
-      "Free Chrome extension that fills Lever job applications (jobs.lever.co) from a profile you save once: name, email, phone, company, links, pronouns. Tested on a live Lever form.",
+      "Chrome extension, free to start, that fills Lever job applications (jobs.lever.co) from a profile you save once: name, email, phone, company, links, pronouns. Tested on a live Lever form.",
     datePublished: TESTED,
     dateModified: TESTED,
     urlPattern: "jobs.lever.co/<company>/<id>/apply",
@@ -122,7 +122,7 @@ export const ATS_GUIDES: AtsGuide[] = [
       },
       {
         question: "Is it free?",
-        answer: "Yes. Filler is a free Chrome extension, with no account and no daily limit."
+        answer: "Yes. Filler is free to start: 20 fills, then 5 a week, with no account. Unlimited fills are $9 for 30 days, paid once."
       }
     ]
   },
@@ -132,7 +132,7 @@ export const ATS_GUIDES: AtsGuide[] = [
     name: "Ashby",
     title: "Ashby autofill: fill Ashby job applications in one click",
     description:
-      "Free Chrome extension that fills Ashby job applications (jobs.ashbyhq.com) from a profile you save once: name, email, LinkedIn, location. Tested on a live Ashby form.",
+      "Chrome extension, free to start, that fills Ashby job applications (jobs.ashbyhq.com) from a profile you save once: name, email, LinkedIn, location. Tested on a live Ashby form.",
     datePublished: TESTED,
     dateModified: TESTED,
     urlPattern: "jobs.ashbyhq.com/<company>/<id>/application",

@@ -51,19 +51,19 @@ export const COMPARISONS: Comparison[] = [
     name: "Simplify Copilot",
     site: "simplify.jobs",
     oneLine: "job-application autofill with a job board and tracker; Simplify+ adds AI writing",
-    title: "Filler vs Simplify Copilot: free autofill without an account",
+    title: "Filler vs Simplify Copilot: autofill without an account",
     description:
-      "Filler or Simplify Copilot? Both autofill job applications for free. Simplify needs an account and sells Simplify+ (reported $39.99/month); Filler needs no account and fills any web form.",
+      "Filler or Simplify Copilot? Both autofill job applications, free to start. Simplify needs an account and sells Simplify+ (reported $39.99/month); Filler needs no account and fills any web form.",
     summary: [
       "Simplify Copilot is the best-known job application autofill. It's free, but it needs a Simplify account, and its AI writing sits in Simplify+, reported at $39.99 a month (or $19.99 a week).",
       "Filler fills the same repeat questions from a profile kept in your browser, with no account, and also works on forms that aren't job applications."
     ],
     rows: [
-      { feature: "Autofill price", filler: "Free", them: "Free" },
+      { feature: "Autofill price", filler: "20 free fills, then 5 a week; $9 for 30 days unlimited", them: "Free" },
       ACCOUNT_ROW("Yes, a Simplify account"),
       {
         feature: "AI answers to custom questions",
-        filler: "Job Hunt Pass, $5 for 30 days, never renews (coming soon)",
+        filler: "Drafts included in every fill",
         them: "Simplify+, reported $39.99/month or $19.99/week"
       },
       ANY_FORM_ROW("Built for job applications"),
@@ -101,19 +101,19 @@ export const COMPARISONS: Comparison[] = [
     name: "Jobright",
     site: "jobright.ai",
     oneLine: "AI job matching with an autofill extension; free tier limits daily autofills",
-    title: "Filler vs Jobright: autofill without daily limits or a subscription",
+    title: "Filler vs Jobright: autofill without a subscription",
     description:
-      "Filler or Jobright? Jobright is an AI job-matching app whose free plan reportedly caps autofill; Turbo is reported at $39.99/month. Filler autofills any form, free, no account.",
+      "Filler or Jobright? Jobright is an AI job-matching app whose free plan reportedly caps autofill; Turbo is reported at $39.99/month. Filler autofills any form, free to start, no account.",
     summary: [
       "Jobright is an AI job search app: it recommends jobs, tailors resumes and has an autofill extension. Reviews report the free plan caps one-click autofill at a few a day, with unlimited use on Turbo at about $39.99 a month.",
-      "Filler only does the filling, with no daily cap and no account."
+      "Filler only does the filling, with no account: 20 free fills, then 5 a week, or $9 once for 30 days unlimited."
     ],
     rows: [
-      { feature: "Autofill price", filler: "Free, no daily cap", them: "Free plan reportedly capped (about 4 a day); unlimited on Turbo" },
+      { feature: "Autofill price", filler: "20 free fills, then 5 a week; $9 for 30 days unlimited", them: "Free plan reportedly capped (about 4 a day); unlimited on Turbo" },
       ACCOUNT_ROW("Yes"),
       {
         feature: "Paid plan",
-        filler: "Job Hunt Pass, $5 for 30 days, never renews (coming soon)",
+        filler: "Drafts included in every fill",
         them: "Turbo, reported $39.99/month"
       },
       { feature: "Job matching and resume tailoring", filler: "No", them: "Yes" },
@@ -147,7 +147,7 @@ export const COMPARISONS: Comparison[] = [
     oneLine: "text expander and autofill for repetitive work across many apps",
     title: "Filler vs Magical: form autofill that reads the question",
     description:
-      "Filler or Magical? Magical is a text expander and workflow autofill for teams; Filler fills web forms from one saved profile, free, no account.",
+      "Filler or Magical? Magical is a text expander and workflow autofill for teams; Filler fills web forms from one saved profile, free to start, no account.",
     summary: [
       "Magical is a text expander with autofill: you build snippets and shortcuts, and it moves data between tabs and apps. It suits support, sales and recruiting teams who repeat the same steps all day. Its pricing has changed over time; check getmagical.com for the current plans.",
       "Filler doesn't use snippets. You save one profile, open a form, click Fill, and it matches each question to your details, even when the label is worded differently."
@@ -158,7 +158,7 @@ export const COMPARISONS: Comparison[] = [
       { feature: "Text expansion in any text box", filler: "No", them: "Yes" },
       { feature: "Moves data between tabs and apps", filler: "No", them: "Yes" },
       ANY_FORM_ROW("Yes"),
-      { feature: "Price", filler: "Free", them: "See getmagical.com (plans have changed)" }
+      { feature: "Price", filler: "20 free fills, then 5 a week; $9 for 30 days unlimited", them: "See getmagical.com (plans have changed)" }
     ],
     better: [
       "You type the same replies all day and want text shortcuts everywhere.",
@@ -187,13 +187,13 @@ export const COMPARISONS: Comparison[] = [
     oneLine: "auto-apply bot that submits applications in bulk",
     title: "Filler vs LazyApply: autofill you check, not an auto-apply bot",
     description:
-      "Filler or LazyApply? LazyApply submits applications for you in bulk on paid plans. Filler fills the form for free and you check every answer before you submit.",
+      "Filler or LazyApply? LazyApply submits applications for you in bulk on paid plans. Filler fills the form and you check every answer before you submit.",
     summary: [
       "LazyApply is an auto-apply bot: it fills and submits applications in bulk, mostly on LinkedIn, Indeed and similar boards. It's paid, with plans reported from about $99, and reviews often complain about generic answers.",
       "Filler fills the form and stops. You read every field and press Submit yourself, so each application still looks like you wrote it."
     ],
     rows: [
-      { feature: "Price", filler: "Free", them: "Paid plans, reported from about $99" },
+      { feature: "Price", filler: "20 free fills, then 5 a week; $9 for 30 days unlimited", them: "Paid plans, reported from about $99" },
       SUBMIT_ROW("The bot, in bulk"),
       ACCOUNT_ROW("Yes"),
       ANY_FORM_ROW("Built for job boards"),

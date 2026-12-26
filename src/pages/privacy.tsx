@@ -25,7 +25,7 @@ export default function PrivacyPage() {
         <header className="landing-doc-header">
           <p className="landing-section-tag">[●] Privacy Policy</p>
           <h1 className="landing-doc-title">Privacy Policy for Filler</h1>
-          <p className="landing-doc-updated">Last updated: May 19, 2026</p>
+          <p className="landing-doc-updated">Last updated: December 26, 2026</p>
         </header>
 
         <Section title="Overview">
@@ -44,7 +44,10 @@ export default function PrivacyPage() {
 
         <Section title="Local Profile Storage">
           Your profile is stored locally in your browser using extension storage.
-          You can edit or clear your profile from the extension options page.
+          You can edit or clear your profile from the extension options page. The
+          number of fills you have used is stored there too. If you buy the Filler
+          Pass, your key is stored locally and sent to Polar, our payment provider,
+          to check that it is valid.
         </Section>
 
         <Section title="Server Processing">

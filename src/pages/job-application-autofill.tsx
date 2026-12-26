@@ -11,12 +11,12 @@ const PATH = "/job-application-autofill"
 const TITLE = "Job application autofill extension for Chrome: free, no account"
 
 const DESCRIPTION =
-  "Filler is a free Chrome extension that autofills job applications on Greenhouse, Lever, Ashby and other sites from a profile you save once. No account, and it never submits for you."
+  "Filler is a Chrome extension, free to start, that autofills job applications on Greenhouse, Lever, Ashby and other sites from a profile you save once. No account, and it never submits for you."
 
 const FAQS = [
   {
     question: "Is Filler free?",
-    answer: "Yes. Filler is free, with no account and no daily fill limit."
+    answer: "Yes, to start: 20 free fills, then 5 a week, with no account. Unlimited fills are $9 for 30 days, paid once."
   },
   {
     question: "Does it submit applications for me?",
@@ -100,7 +100,7 @@ export default function JobApplicationAutofillPage() {
             <p>
               Every application asks the same things: name, email, phone,
               location, current job, LinkedIn, and the same few questions about
-              you. Filler is a free Chrome extension that fills them from a
+              you. Filler is a Chrome extension that fills them from a
               profile you save once.
             </p>
             <p>
@@ -113,7 +113,7 @@ export default function JobApplicationAutofillPage() {
 
           <aside className="landing-doc-section landing-guide-cta">
             <h2>Stop retyping your details</h2>
-            <p>Free, no account. Your profile is stored in your browser.</p>
+            <p>Free to start, no account. Your profile is stored in your browser.</p>
             <InstallCta className="landing-btn" location="ats-guide" showMeta />
           </aside>
 

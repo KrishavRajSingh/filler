@@ -11,6 +11,8 @@ export type ExtensionEvent =
   | "found_via"
   | "pass_click"
   | "pass_offer_shown"
+  | "pass_activated"
+  | "limit_hit"
   | "fill_done"
   | "import_start"
   | "import_done"

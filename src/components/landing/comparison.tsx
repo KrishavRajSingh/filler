@@ -72,9 +72,9 @@ export function ComparisonCta() {
     <aside className="landing-doc-section landing-guide-cta">
       <h2>Try Filler on your next form</h2>
       <p>
-        Free, no account. Save your details once, open a form, click Fill. You check every
-        field and submit it yourself. Want help with &quot;Why this role?&quot; answers too?{" "}
-        <a href="/pass?from=vs">See the Job Hunt Pass</a> ($5 for 30 days, never renews).
+        Free to start, no account. Save your details once, open a form, click Fill. You check every
+        field and submit it yourself. You get 20 free fills, then 5 a week.{" "}
+        <a href="/pass?from=vs">The Filler Pass</a> is $9 for 30 days of unlimited fills and never renews.
       </p>
       <InstallCta className="landing-btn" location="vs" showMeta />
     </aside>

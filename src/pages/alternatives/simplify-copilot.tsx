@@ -14,13 +14,13 @@ import { absoluteUrl } from "~lib/site"
 const PATH = "/alternatives/simplify-copilot"
 const TITLE = "Simplify Copilot alternatives: autofill job applications without an account"
 const DESCRIPTION =
-  "Looking for a Simplify Copilot alternative? Filler autofills job applications and any other web form for free, with no account and no $39.99/month upgrade."
+  "Looking for a Simplify Copilot alternative? Filler autofills job applications and any other web form with no account: 20 free fills, then 5 a week, or $9 once for 30 days unlimited."
 
 const FAQS = [
   {
     question: "What is the best free alternative to Simplify Copilot?",
     answer:
-      "If you only need the forms filled, Filler: free, no account, and it works on any web form, not only job sites. If you want a job board and tracker too, Simplify itself is hard to beat."
+      "If you only need the forms filled, Filler: free to start (20 fills, then 5 a week), no account, and it works on any web form, not only job sites. If you want a job board and tracker too, Simplify itself is hard to beat."
   },
   {
     question: "Why look for a Simplify alternative?",

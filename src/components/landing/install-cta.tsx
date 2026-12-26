@@ -13,6 +13,7 @@ export type InstallCtaLocation =
   | "ats-guide"
   | "vs"
   | "time_sheet"
+  | "pass"
 
 function ChromeIcon() {
   return (
@@ -122,8 +123,8 @@ export function InstallCta({
       {content}
       <p className="landing-cta-meta">
         {isMobile
-          ? "Chrome extension · desktop only · free"
-          : "Free · No account · Works on Google Forms, job apps, and signups"}
+          ? "Chrome extension · desktop only · free to start"
+          : "20 free fills, then 5 a week · No account · Works on Google Forms, job apps, and signups"}
       </p>
     </div>
   )

@@ -195,7 +195,7 @@ export default function FormGuidePage({ guide }: { guide: FormGuide }) {
           <CredentialingCta position="after-fields" slug={guide.slug}>
             <h2>Typed these fields for another form already?</h2>
             <p>
-              Filler keeps them and fills the {guide.name} in one click. Free,
+              Filler keeps them and fills the {guide.name} in one click. Free to start,
               no account.
             </p>
           </CredentialingCta>

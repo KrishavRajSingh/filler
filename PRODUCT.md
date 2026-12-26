@@ -12,7 +12,7 @@ Primary: job seekers filling many online applications (Workday, Greenhouse, Leve
 
 ## Product Purpose
 
-Filler is a Chrome extension that fills web forms from a profile saved once. Success is installs and use that lead to revenue; the only paid test is the Job Hunt Pass.
+Filler is a Chrome extension that fills web forms from a profile saved once. Success is installs and use that lead to revenue; the paid offer is the Filler Pass.
 
 ## Positioning
 
@@ -26,7 +26,7 @@ The user clicks Fill in the extension popup on a form that is already open, read
 
 - Fills text fields, dropdowns, radios, textareas. Leaves file uploads, checkboxes, passwords and payment fields alone. Fields with no hint in the profile stay empty rather than guessed.
 - The profile lives in the browser and is sent to Filler's server and an AI model when you click Fill; prod doesn't log it. Never claim it stays fully local.
-- Free. Job Hunt Pass: $5 for 30 days, never auto-renews, currently a fake door at /pass (tailored long answers are not built yet).
+- 20 free fills, then 5 a week. Filler Pass: unlimited fills, $9 for 30 days, never auto-renews. Sold through Polar, unlocked with a license key in the popup (`src/lib/fill-quota.ts`).
 - Desktop Chrome only; mobile visitors get an emailed install link.
 - Next.js 14 pages router, shared `landing.css` used by SEO pages. Umami and Vercel analytics; every new UI gets events.
 

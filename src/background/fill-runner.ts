@@ -93,7 +93,7 @@ export function fillSummaryMessage({
   return `Filled ${filled} fields${guesses}, skipped ${skipped}.`
 }
 
-// Long written answers ("why this role?") are where the Job Hunt Pass offer shows.
+// Long written answers ("why this role?") are counted in fill_done, to see who writes them.
 export function countLongAnswers(
   instructions: FillInstruction[],
   fields: ExtractedField[]
@@ -114,7 +114,7 @@ const atsHostPattern =
   /(^|\.)(greenhouse\.io|lever\.co|ashbyhq\.com|myworkdayjobs\.com|smartrecruiters\.com|workable\.com|jobvite\.com|icims\.com)$/i
 const applicationFieldPattern = /\b(resume|résumé|cv|cover letter)\b/i
 
-// Job applications also show the Job Hunt Pass offer, even without a long answer.
+// Counted in fill_done, to see how many fills are job applications.
 // File inputs are never extracted, so resume fields are found by their text.
 export function isJobApplicationPage(
   pageUrl: string,

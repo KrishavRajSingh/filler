@@ -3,6 +3,7 @@ import {
   type RunFillMessage,
   type RunFillResponse
 } from "~lib/extension-messages"
+import { getFillAllowance, recordQuotaFill } from "~lib/fill-quota"
 import { runFillOnActiveTab, runFillOnTab } from "./fill-runner"
 import { countFill, INSTALLED_AT_KEY, updateUninstallUrl } from "./uninstall-url"
 
@@ -26,11 +27,22 @@ chrome.runtime.onMessage.addListener((message: RunFillMessage, _sender, sendResp
 
   void (async () => {
     try {
+      // The options page's practice fill (tabId set) is always free.
+      const isPractice = typeof message.tabId === "number"
+      if (!isPractice && (await getFillAllowance()).left <= 0) {
+        sendResponse({
+          limitReached: true,
+          message: "You've used your free fills for this week.",
+          ok: false
+        } satisfies RunFillResponse)
+        return
+      }
       const response =
         typeof message.tabId === "number"
           ? await runFillOnTab(message.profile, message.tabId)
           : await runFillOnActiveTab(message.profile)
       if (response.ok) void countFill()
+      if (response.ok && !isPractice && response.filled > 0) await recordQuotaFill()
       sendResponse(response)
     } catch {
       sendResponse({

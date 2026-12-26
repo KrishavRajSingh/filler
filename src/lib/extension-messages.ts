@@ -21,5 +21,6 @@ export type RunFillResponse =
     }
   | {
       ok: false
+      limitReached?: boolean
       message: string
     }
