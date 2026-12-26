@@ -58,6 +58,15 @@ export default function PrivacyPage() {
           creditworthiness decisions.
         </Section>
 
+        <Section title="Usage Counts">
+          Filler counts how it is used: that a fill ran, whether it worked, whether
+          the page was a job application, and how many long answers it wrote. These
+          counts carry a random install ID, your browser language and screen size,
+          and go to Umami, our analytics provider, which also records an approximate
+          location. They never include your profile, your answers, or the address of
+          the page you filled.
+        </Section>
+
         <Section title="What Filler Does Not Do">
           Filler does not sell your data, does not submit forms for you, does not
           intentionally collect passwords, payment details, OTPs, or government ID
